@@ -61,9 +61,11 @@ namespace AligoService.Model.Templates
                     ReceiverName = receiver.Name,
                     Subject = receiver.Subject,
                     Message = receiver.TemplateContent.ReplaceVariables(receiver.Variables).ReplaceQueryString(receiver.QueryVariables),
-                    FailoverSubject = receiver.FailoverSubject,
-                    FailoverMessage = receiver.FailoverMessage ?? receiver.TemplateContent.ReplaceVariables(receiver.Variables)
                 };
+
+                // 실패 처리
+                messageItem.FailoverSubject = receiver.FailoverSubject ?? messageItem.Subject;
+                messageItem.FailoverMessage = receiver.FailoverMessage ?? messageItem.Message;
 
                 if (!string.IsNullOrEmpty(buttonJson))
                 {
